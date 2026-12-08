@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffsky-emline-scatter"
+version = "0.1.0"
+description = "Add empirical [OII]/[OIII] scatter columns to diffsky HDF5 catalogs"
+requires-python = ">=3.11"
+dependencies = [
+    "h5py",
+    "hdf5plugin",
+    "jax",
+    "numpy",
+]
+
+[project.scripts]
+add-emline-scatter = "add_emline_scatter:main"
+
+[tool.setuptools]
+py-modules = ["add_emline_scatter"]
+
+# The empirical-correction library is rgrspit_diffsky. Until the doublet fix
+# is merged, install the emline_bugfix branch without its pipeline
+# dependencies:
+#
+#   uv pip install --python .venv/bin/python --no-deps \
+#       "rgrspit-diffsky @ git+https://github.com/roman-grs-pit/rgrspit_diffsky.git@emline_bugfix"
+#
+# After the fix lands in the local checkout, install it with:
+#
+#   uv pip install --python .venv/bin/python ./rgrspit_diffsky --no-deps
+#
+# Use regular (non-editable) installs: Python 3.14 skips setuptools'
+# __editable__*.pth files, and the ./rgrspit_diffsky repo directory would
+# otherwise shadow the installed package when running from this folder.
